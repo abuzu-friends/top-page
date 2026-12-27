@@ -801,7 +801,7 @@ html.dark-mode .common-header-bar {
     }
     
     .back-to-top img {
-      width: 60%;
+      width: 40%;
       height: auto;
       margin-left: auto;
     }
@@ -4141,7 +4141,7 @@ try {
     const linksBar = header.querySelector('#linksBar');
     const FIT_MIN = 0.65;   // ロゴ・目次・日付などの縮小の下限（これ以上は小さくしない）
     const LINK_MIN = 0.8;  // ページリンクの縮小の下限（これより小さくなるなら折りたたむ）
-    const DATE_MIN = 0.8;      // 日付・季節画像をヘッダーに残したまま許容する縮小の下限（これ以下なら日付を三点リーダー内へ移す。季節画像はヘッダーに残す）
+    const DATE_MIN = 0.9;      // 日付・季節画像をヘッダーに残したまま許容する縮小の下限（これ以下なら日付を三点リーダー内へ移す。季節画像はヘッダーに残す）
     const GREETING_MIN = 0.9;  // 挨拶をヘッダーに出したまま許容する縮小の下限（これ以下なら三点リーダー内へ移す）
     const greetingGroup = header.querySelector('.header-greeting-group');
 
@@ -4320,7 +4320,7 @@ try {
   // ▼ TOPに戻るボタンの動的追加
   if (!document.querySelector('.back-to-top')) {
     const isTopPage = document.getElementById('top-page') !== null;
-    const topImgSrc = isTopPage ? 'top.png' : '../top.png';
+    const topImgSrc = isTopPage ? '../top.png' : '../top.png';
 
     const backToTopBtn = document.createElement('a');
     backToTopBtn.href = '#top';
