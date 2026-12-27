@@ -1,354 +1,416 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <title>掲載ページ - アブーズフレンズ</title>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="../menu.js"></script>
-    <style>a
-        @font-face {
-            font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO';
-            src: url('https://abuzu-friends.github.io/top-page/fonts/HGRSKP.TTF') format('truetype');
-            font-weight: bold;
-        a}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="アブーズフレンズの写真掲載ページです。">
+<title>掲載ページ - アブーズフレンズ</title>
 
-        @font-face {
-            font-family: 'HGSeikaishotaiPRO';
-            src: url('https://abuzu-friends.github.io/top-page/fonts/HGRSKP.TTF') format('truetype');
-            font-weight: bold;
-        }
+  <!-- 共通メニューファイルを読み込み -->
+  <script src="../menu.js"></script>
 
-        @font-face {
-            font-family: 'French';
-            src: url('https://abuzu-friends.github.io/top-page/fonts/FRSCRIPT.TTF') format('truetype');
-            font-weight: bold;
-        }
+<style>
+  @font-face {
+    font-family: 'HG正楷書体PRO';
+    src: url('https://abuzu-friends.github.io/top-page/fonts/HGRSKP.TTF') format('truetype');
+    font-weight: bold;
+  }
+  @font-face {
+    font-family: 'HGSeikaishotaiPRO';
+    src: url('https://abuzu-friends.github.io/top-page/fonts/HGRSKP.TTF') format('truetype');
+    font-weight: bold;
+  }
+  @font-face {
+    font-family: 'HGP行書体';
+    src: url('https://abuzu-friends.github.io/top-page/fonts/HGRGY.TTC') format('truetype');
+    font-weight: bold;
+  }
+  @font-face {
+    font-family: 'French';
+    src: url('https://abuzu-friends.github.io/top-page/fonts/FRSCRIPT.TTF') format('truetype');
+    font-weight: bold;
+  }
 
-        @font-face {
-            font-family: 'HGP行書体';
-            src: url('https://abuzu-friends.github.io/top-page/fonts/HGRGY.TTC') format('truetype');
-            font-weight: bold;
-        }
+  :root {
+    --washi: #fbf8f1;
+    --washi-deep: #f3eee2;
+    --paper: #fffdf8;
+    --sumi: #2b2a28;
+    --sumi-soft: #5c5850;
+    --sumi-muted: #8e887c;
+    --ai: #2f4a6d;
+    --ai-soft: #e6ecf4;
+    --shu: #c4452d;
+    --shu-soft: #f8e6e1;
+    --kin: #b8913a;
+    --line: #e3dccd;
+    --radius: 6px;
+  }
 
-        @font-face {
-            font-family: 'MS P明朝';
-            src: url('https://abuzu-friends.github.io/top-page/fonts/msmincho.ttc') format('truetype');
-            font-weight: bold;
-        }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { color-scheme: light; scroll-behavior: smooth; }
 
-        @font-face {
-            font-family: 'MS PMincho';
-            src: url('https://abuzu-friends.github.io/top-page/fonts/msmincho.ttc') format('truetype');
-            font-weight: bold;
-        }
+  body {
+    font-family: "HG正楷書体PRO", "HGSeikaishotaiPRO", "Hiragino Mincho ProN", "Yu Mincho", "游明朝", "Noto Serif JP", serif;
+    color: var(--sumi);
+    background-color: var(--washi);
+    background-image: radial-gradient(circle at 1px 1px, rgba(43, 42, 40, 0.035) 1px, transparent 0);
+    background-size: 18px 18px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    line-height: 1.9;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  body.unlocked { user-select: auto; -webkit-user-select: auto; }
 
+  .page {
+    width: 100%;
+    max-width: 640px;
+    flex: 1;
+    padding: clamp(28px, 7vw, 56px) 0 16px;
+  }
 
-        @font-face {
-            font-family: 'POP';
-            src: url('https://abuzu-friends.github.io/top-page/fonts/HGRPP1.TTC') format('truetype');
-            font-weight: bold;
-        }
+  /* 縁取りカード */
+  .frame {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.02), 0 10px 24px -18px rgba(43, 42, 40, 0.35);
+    position: relative;
+  }
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(184, 145, 58, 0.35);
+    border-radius: 3px;
+    pointer-events: none;
+  }
 
+  /* ヘッダー */
+  header { text-align: center; margin-bottom: clamp(20px, 5vw, 32px); }
+  .seal {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 14px;
+    border: 2px solid var(--shu);
+    color: var(--shu);
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 4px;
+    transform: rotate(-4deg);
+  }
+  h1 {
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+  .tagline {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--sumi-muted);
+    letter-spacing: 0.15em;
+  }
+  .rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px auto 0;
+    color: var(--kin);
+    font-size: 0.8rem;
+  }
+  .rule::before, .rule::after {
+    content: "";
+    width: 56px;
+    height: 1px;
+    background: var(--kin);
+    opacity: 0.6;
+  }
 
+  /* 共通の見出し */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 14px;
+  }
+  .section-head .bar {
+    width: 4px;
+    height: 20px;
+    background: var(--shu);
+    border-radius: 2px;
+  }
+  .section-head h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
 
-        a {
-            outline: none;
-            text-decoration: underline;
-        }
+  /* 公開前・終了後の案内 */
+  .gate {
+    text-align: center;
+    padding: 36px 22px;
+    border-top: 3px solid var(--shu);
+  }
+  .gate h2 {
+    font-size: 1.1rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 10px;
+  }
+  .gate p { color: var(--sumi-soft); font-size: 0.92rem; }
+  .gate .period {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 16px;
+    font-size: 0.84rem;
+    color: var(--shu);
+    background: var(--shu-soft);
+    border-radius: 999px;
+  }
+  .gate button {
+    margin-top: 20px;
+    padding: 10px 22px;
+    font-family: inherit;
+    font-size: 14px;
+    white-space: nowrap;
+    cursor: pointer;
+    color: #fff;
+    background: var(--shu);
+    border: none;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+  }
+  .gate button:hover { background: #a63823; }
 
-            a:link {
-                color: #0000FF;
-            }
+  /* 公開期間 */
+  .period-line {
+    font-size: 0.8rem;
+    color: var(--sumi-muted);
+    margin-bottom: 4px;
+  }
 
-            a:visited {
-                color: #0000FF;
-            }
+  /* 目次 */
+  .toc {
+    padding: 20px 24px;
+    margin: 20px 0 28px;
+  }
+  .toc-title {
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--ai);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .toc-group { margin-top: 10px; }
+  .toc-group-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .toc-group-head h3 { font-size: 0.95rem; letter-spacing: 0.08em; }
+  .toc-group-head a {
+    font-family: "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    font-size: 0.72rem;
+    white-space: nowrap;
+    color: var(--ai);
+    text-decoration: none;
+    padding: 2px 10px;
+    border: 1px solid rgba(47, 74, 109, 0.35);
+    border-radius: 999px;
+  }
+  .toc-group-head a:hover { background: var(--ai-soft); }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+    display: grid;
+  }
+  .toc li { counter-increment: toc; }
+  .toc li a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 9px 6px;
+    color: var(--sumi);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--line);
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .toc li a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    font-size: 0.75rem;
+    color: var(--shu);
+    letter-spacing: 0.05em;
+  }
+  .toc li a:hover { color: var(--ai); background: var(--ai-soft); }
 
-            a:active {
-                color: #0000FF;
-            }
+  /* 作品ブロック */
+  section[data-block] {
+    margin-bottom: 28px;
+    scroll-margin-top: 16px;
+  }
+  details.card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px -20px rgba(43, 42, 40, 0.4);
+  }
+  details.card summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    list-style: none;
+    background: var(--washi);
+  }
+  details.card summary::-webkit-details-marker { display: none; }
+  details.card summary:hover { background: var(--shu-soft); }
+  .card-title {
+    font-weight: 700;
+    font-size: 0.96rem;
+    min-width: 0;
+  }
+  /* 「表示」「閉じる」ボタン：縮小して改行させない */
+  .btn-toggle {
+    flex-shrink: 0;
+    white-space: nowrap;
+    font-size: 12px;
+    line-height: 1.4;
+    padding: 4px 12px;
+    color: #fff;
+    background: var(--ai);
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+  }
+  details.card summary:hover .btn-toggle { background: #22395a; }
+  details[open] .btn-display { display: none; }
+  details:not([open]) .btn-close { display: none; }
 
-            a:link {
-                color: #0000FF;
-                transition: 0.4s;
-            }
+  .card-body {
+    padding: 14px 16px 18px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+  }
+  .card-body img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto 12px;
+    border-radius: 4px;
+  }
+  .card-body img:last-child { margin-bottom: 0; }
 
-            a:hover {
-                color: red;
-            }
+  /* 下部ナビ */
+  .bottom-nav {
+    text-align: center;
+    padding: 22px 16px;
+    margin-top: 12px;
+  }
+  .bottom-nav a {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: 13px;
+    color: var(--ai);
+    text-decoration: none;
+    padding: 6px 14px;
+    margin: 4px;
+    border: 1px solid rgba(47, 74, 109, 0.35);
+    border-radius: 999px;
+    transition: background-color 0.2s ease;
+  }
+  .bottom-nav a:hover { background: var(--ai-soft); }
 
-        .a-red {
-            color: blue;
-            text-decoration: none; /* 下線を消したい場合は追加 */
-        }
+  footer {
+    text-align: center;
+    font-size: 0.74rem;
+    color: var(--sumi-muted);
+    padding: 24px 0 12px;
+    letter-spacing: 0.06em;
+    border-top: 1px solid var(--line);
+    margin-top: 12px;
+  }
 
-        /* a-greenというクラスがついたaタグだけを緑色にする */
-        .a-green {
-            color: blue;
-            text-decoration: none; /* 下線を消したい場合は追加 */
-        }
+  /* ページ上部へ戻る */
+  #pagetop-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--shu);
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, background-color 0.2s ease;
+    z-index: 1000;
+  }
+  #pagetop-btn:hover { background: var(--ai); }
+  #pagetop-btn.show { opacity: 1; visibility: visible; }
 
-            /* マウスを乗せたときの色を変えたい場合はこちら */
-            .a-green:hover {
-                color: green;
-            }
+  /* 読み込み中の表示 */
+  #mini-loader {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    color: #fff;
+    background: rgba(43, 42, 40, 0.8);
+    border-radius: 999px;
+    z-index: 1000;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  #mini-loader.hidden { opacity: 0; }
+  .dot-spin {
+    width: 12px;
+    height: 12px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: sans-serif;
-            line-height: 1.6;
-            padding: 20px;
-            /* 初期状態ではテキスト選択を禁止 */
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        .toc {
-            background: #f4f4f4;
-            padding: 20px;
-            border-radius: 8px;
-            display: inline-block;
-        }
-
-        h1 {
-            font-size: clamp(24px, 5vw, 40px);
-        }
-
-        h2 {
-            font-size: clamp(20px, 4vw, 32px);
-        }
-
-        section {
-            margin-top: 30px;
-            padding: 10px;
-        }
-
-        .border-box {
-            background: #fff;
-            border: 1px solid #eee;
-            border-radius: 5px;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-            margin-bottom: 10px;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        /* --- 保護用のスタイル --- */
-        #protected-content {
-            display: none;
-        }
-
-        .unlock-msg {
-            text-align: center;
-            margin-top: 50px;
-            padding: 40px 20px;
-            background: #fffbe6;
-            border: 2px solid #ffe58f;
-            border-radius: 10px;
-        }
-
-            .unlock-msg h2 {
-                margin-bottom: 10px;
-                color: #856404;
-            }
-
-            .unlock-msg p {
-                font-weight: bold;
-                margin-bottom: 20px;
-            }
-
-            .unlock-msg button {
-                padding: 12px 24px;
-                font-size: 16px;
-                cursor: pointer;
-                background: #faad14;
-                border: none;
-                color: white;
-                border-radius: 5px;
-                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-            }
-
-                .unlock-msg button:hover {
-                    background: #d48806;
-                }
-
-        .container {
-            display: inline-block;
-            text-align: center;
-            background: white;
-            padding: 1.5rem 2.5rem; /* 左右に少し余裕を持たせています */
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            /* 念のため、画面からはみ出さないよう設定 */
-            max-width: 90%;
-            white-space: nowrap; /* テキストが勝手に改行されないようにします */
-        }
-
-        #countdown {
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #e63946;
-        }
-
-        /* --- トップへ戻るボタンのスタイル --- */
-        #pagetop-btn {
-            position: fixed;
-            right: 20px;
-            bottom: 20px;
-            background: #0000FF;
-            color: #fff;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 12px;
-            opacity: 0; /* 最初は隠す */
-            visibility: hidden; /* 最初は隠す */
-            transition: 0.3s;
-            z-index: 1000;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-        }
-
-            #pagetop-btn:hover {
-                background: red;
-                color: #fff;
-            }
-
-            /* 表示された時の状態 */
-            #pagetop-btn.show {
-                opacity: 1;
-                visibility: visible;
-            }
-
-        /* 外側の枠 */
-        .video-box {
-            background-color: #ffffff;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            max-width: 600px;
-            margin: 0;
-            overflow: hidden;
-        }
-
-        /* 一行に並べるための設定 */
-        summary {
-            display: flex;
-            justify-content: space-between; /* 両端に配置 */
-            align-items: center; /* 上下の高さを合わせる */
-            padding: 15px 20px;
-            cursor: pointer;
-            list-style: none; /* 標準の三角を消す */
-            background-color: #f9f9f9;
-        }
-
-            /* Safariなどで三角を消すための設定 */
-            summary::-webkit-details-marker {
-                display: none;
-            }
-
-        /* 説明テキストの部分 */
-        .description-text {
-            font-size: 14px;
-            font-weight: bold;
-            color: #666;
-        }
-
-        /* 「表示」ボタンの見た目 */
-        .btn-toggle {
-            display: inline-block;
-            background-color: #888;
-            color: white;
-            padding: 5px 20px;
-            border-radius: 4px;
-            font-size: 13px;
-            transition: 0.2s;
-        }
-
-        summary:hover .btn-toggle {
-            background-color: #666;
-        }
-
-        /* ★ここがポイント：開いている時の文字の切り替え★ */
-        /* detailsが開いている時(open)、btn-toggleの中の「表示」を消す */
-        details[open] .btn-display {
-            display: none;
-        }
-
-        /* detailsが閉じている時、btn-toggleの中の「閉じる」を消す */
-        details:not([open]) .btn-close {
-            display: none;
-        }
-
-        /* 動画が表示されるエリア */
-        .video-content {
-            padding: 20px;
-            text-align: center;
-            background-color: #eee;
-            border-top: 1px solid #ddd;
-        }
-
-        video {
-            max-width: 100%;
-            border-radius: 4px;
-        }
-
-        /* --- 右上のロード中インジケーター --- */
-        #mini-loader {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background-color: rgba(0, 0, 0, 0.7); /* 黒背景（透過） */
-            color: #fff;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 14px;
-            display: flex;
-            align-items: center;
-            z-index: 1000;
-            transition: opacity 0.4s ease;
-            pointer-events: none; /* 下のコンテンツの操作を邪魔しない */
-        }
-
-        /* 小さなくるくるアニメーション */
-        .dot-spin {
-            width: 12px;
-            height: 12px;
-            margin-right: 8px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-top: 2px solid #fff;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-        }
-
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
-
-            100% {
-                transform: rotate(360deg);
-            }
-        }
-
-        /* 読み込み完了後に消す用 */
-        .hidden {
-            opacity: 0;
-        }
-    </style>
+  @media (min-width: 768px) {
+    body { padding: 0 32px; }
+    .card-body { padding: 18px 22px 22px; }
+  }
+  @media (max-width: 380px) {
+    .toc { padding: 16px 14px; }
+    .toc-group-head a { font-size: 0.68rem; padding: 2px 8px; }
+    details.card summary { padding: 12px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
 </head>
 <body id="top">
 
@@ -356,469 +418,298 @@
 
   <!-- メニュー表示エリア -->
   <div id="common-menu-area"></div>
-    <!-- ロード中インジケーター -->
-    <div id="mini-loader">
-        <div class="dot-spin"></div>
-        <span>ロード中...</span>
-    </div>
 
-    <section id="page_top">
-        <font color="red">
-            <i><b><h3 style="font-family: 'French', 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">ABUZU FRIENDS</h3></b></i>
-        </font>
-        <font color="blue">
-            <i><b><h3 style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">アブーズフレンズ</h3></b></i>
-        </font>
-        <small><p style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">ツールで加工したものを掲載しています。</p></small>
-    </section>
+  <div id="mini-loader">
+    <div class="dot-spin"></div>
+    <span>ロード中...</span>
+  </div>
 
-    <div id="auth-gateway" class="unlock-msg" style="display:none;">
-        <h2 id="gateway-title" style="font-family: 'HGP行書体', 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">パスワードが必要です。パスワードがわからない場合、一般公開日までお待ちください。</h2>
-        <p id="gateway-period" style="font-family: 'MS P明朝', serif;">【一般公開日: 2026年7月5日】</p>
-        <button id="unlock-button" onclick="checkPassword()">パスワードを入力して表示する</button>
-    </div>
+<div class="page">
 
- <div id="protected-content">
-        <br>
-        <!--
-        <div style="font-family: 'MS P明朝', serif;">
-        <div class="container">
-                <div id="countdown">計算中...</div>
-            </div>
+  <header id="page_top">
+    <div class="seal" aria-hidden="true">掲載</div>
+    <h1>アブーズフレンズ</h1>
+    <p class="tagline">ABUZU FRIENDS</p>
+    <div class="rule" aria-hidden="true">✦</div>
+    <p class="tagline" style="margin-top:14px;">ツールで加工したものを掲載しています。</p>
+  </header>
+
+  <!-- 公開前・終了後の案内 -->
+  <div id="auth-gateway" class="frame gate" style="display:none;">
+    <h2 id="gateway-title">パスワードが必要です。パスワードがわからない場合、一般公開日までお待ちください。</h2>
+    <p class="period" id="gateway-period">【一般公開日: 2026年7月5日】</p>
+    <div><button id="unlock-button" onclick="checkPassword()">パスワードを入力して表示する</button></div>
+  </div>
+
+  <div id="protected-content" style="display:none;">
+
+    <p class="period-line">公開期間: 2026年7月5日～</p>
+
+    <!-- 目次 -->
+    <nav class="toc frame" aria-label="目次">
+      <p class="toc-title">目 次</p>
+
+      <div class="toc-group">
+        <div class="toc-group-head">
+          <h3>・建物</h3>
+          <a href="#mokuji1">移動</a>
         </div>
-        -->
-        <small><p style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">公開期間: 2026年7月5日～</small>
-        <hr>
-        <h1 style="font-family: 'HGP行書体', 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">アブーズフレンズ</h1>
+        <ol>
+          <li><a href="#section-file1">シンデレラ城の画像</a></li>
+          <li><a href="#section-file2">アレンデール城(キューライン)の画像</a></li>
+          <li><a href="#section-file3">ケープコッドの画像</a></li>
+          <li><a href="#section-file4">アレンデール城(本格的)の画像</a></li>
+          <li><a href="#section-file5">ミラコスタの画像</a></li>
+          <li><a href="#section-file6">ビレッジストアの画像</a></li>
+        </ol>
+      </div>
 
-
-        <!--
-          <h4 style="font-family: 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">注意事項</h4>
-            <p style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">文章</p>
-        -->
-        </font>
-        <div class="toc">
-            <h3 style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">・目次</h3>
-            <div style="display: flex; align-items: baseline; gap: 10px;">
-                <h3 style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">・建物</h3>
-                <a href="#mokuji1" class="a-green" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">移動</a>
-            </div>
-            <ul>
-                <li><a href="#section-file1" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">シンデレラ城の画像</a></li>
-                <li><a href="#section-file2" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">アレンデール城(簡易)の画像</a></li>
-                <li><a href="#section-file3" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">ケープコッドの画像</a></li>
-                <li><a href="#section-file4" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">アレンデール城(本格的)の画像</a></li>
-                <li><a href="#section-file5" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">ミラコスタの画像</a></li>
-                <li><a href="#section-file6" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">ビレッジストアの画像</a></li>
-</ul>
-<div style="display: flex; align-items: baseline; gap: 10px;">
-    <h3 style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">・その他</h3>
-    <a href="#mokuji2" class="a-green" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">移動</a>
-</div>
-<ul>
-                <li><a href="#section-file7" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">ジャンカニ(自作)</a></li>
-                <li><a href="#section-file8" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">コブラの罠(自作)</a></li>
-                <li><a href="#section-file9" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">ケープコッドの建物の一部</a></li>
-                <li><a href="#back_homepage_top" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">ページ最下部へ移動</a></li>
-            </ul>
+      <div class="toc-group">
+        <div class="toc-group-head">
+          <h3>・その他</h3>
+          <a href="#mokuji2">移動</a>
         </div>
-        <br>
-        <section id="mokuji1">
-            <h2 style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">・建物</h2>
-        </section>
-        <section id="section-file1">
-            <div class="">
-                <div class="video-box">
-                    <details>
-                        <summary>
-                            <span class="description-text">シンデレラ城の画像</span>&nbsp;
+        <ol>
+          <li><a href="#section-file7">ジャンカニ(自作)</a></li>
+          <li><a href="#section-file8">コブラの罠(自作)</a></li>
+          <li><a href="#section-file9">ケープコッドの建物の一部</a></li>
+        </ol>
+      </div>
 
-                            <div class="btn-toggle">
-                                <span class="btn-display">表示</span>
-                                <span class="btn-close">閉じる</span>
-                            </div>
-                        </summary>
-                        <img src="./images/shind2026.png">
-                        <!--
-                                    <div class="video-content">
-                                        <video src="" controls width="480">
-                                            お使いのブラウザは動画の再生に対応していません。
-                                        </video>
-                        -->
-                </div>
-                </details>
-            </div>
+      <div class="toc-group">
+        <div class="toc-group-head">
+          <h3>・元の画像と加工した画像の比較</h3>
+          <a href="#mokuji3">移動</a>
+        </div>
+        <ol>
+          <li><a href="#section-file10">【完成】アレンデール城(本格的)</a></li>
+        </ol>
+      </div>
+    </nav>
 
-        </section>
+    <!-- 建物 -->
+    <section id="mokuji1" data-block>
+      <div class="section-head"><span class="bar"></span><h2>建物</h2></div>
 
-        <section id="section-file2">
-            <div class="">
-                <div class="video-box">
-                    <details>
-                        <summary>
-                            <span class="description-text">アレンデール城(キューライン)の画像</span>&nbsp;
+      <details class="card" id="section-file1">
+        <summary>
+          <span class="card-title">シンデレラ城の画像</span>
+          <span class="btn-toggle"><span class="btn-display">表示</span><span class="btn-close">閉じる</span></span>
+        </summary>
+        <div class="card-body">
+          <img src="./images/shind2026.png" alt="シンデレラ城の画像">
+        </div>
+      </details>
 
-                            <div class="btn-toggle">
-                                <span class="btn-display">表示</span>
-                                <span class="btn-close">閉じる</span>
-                            </div>
-                        </summary>
-                        <img src="./images/arend2026.png">
-                        <!--
-                                    <div class="video-content">
-                                        <video src="" controls width="480">
-                                            お使いのブラウザは動画の再生に対応していません。
-                                        </video>
-                        -->
-                </div>
-                </details>
-            </div>
- 
-    
-    </section>
-        <section id="section-file3">
-            <div class="">
-                <div class="video-box">
-                    <details>
-                        <summary>
-                            <span class="description-text">ケープコッドの画像</span>&nbsp;
+      <details class="card" id="section-file2">
+        <summary>
+          <span class="card-title">アレンデール城(キューライン)の画像</span>
+          <span class="btn-toggle"><span class="btn-display">表示</span><span class="btn-close">閉じる</span></span>
+        </summary>
+        <div class="card-body">
+          <img src="./images/arend2026.png" alt="アレンデール城(キューライン)の画像">
+        </div>
+      </details>
 
-                            <div class="btn-toggle">
-                                <span class="btn-display">表示</span>
-                                <span class="btn-close">閉じる</span>
-                            </div>
-                        </summary>
-                        <img src="./images/k2026.png">
-                        <img src="./images/k2026_2.png">
-                        <!--
-                                    <div class="video-content">
-                                        <video src="" controls width="480">
-                                            お使いのブラウザは動画の再生に対応していません。
-                                        </video>
-                        -->
-                </div>
-                </details>
-            </div>
-    </section>
+      <details class="card" id="section-file3">
+        <summary>
+          <span class="card-title">ケープコッドの画像</span>
+          <span class="btn-toggle"><span class="btn-display">表示</span><span class="btn-close">閉じる</span></span>
+        </summary>
+        <div class="card-body">
+          <img src="./images/k2026.png" alt="ケープコッドの画像">
+          <img src="./images/k2026_2.png" alt="ケープコッドの画像 2">
+        </div>
+      </details>
 
-        <section id="section-file4">
-            <div class="">
-                <div class="video-box">
-                    <details>
-                        <summary>
-                            <span class="description-text">アレンデール城(本格的)の画像</span>&nbsp;
+      <details class="card" id="section-file4">
+        <summary>
+          <span class="card-title">アレンデール城(本格的)の画像</span>
+          <span class="btn-toggle"><span class="btn-display">表示</span><span class="btn-close">閉じる</span></span>
+        </summary>
+        <div class="card-body">
+          <img src="./images/arend2026_2.png" alt="アレンデール城(本格的)の画像 1">
+          <img src="./images/arend2026_3.png" alt="アレンデール城(本格的)の画像 2">
+          <img src="./images/arend2026_5.png" alt="アレンデール城(本格的)の画像 3">
+          <img src="./images/arend2026_6.png" alt="アレンデール城(本格的)の画像 4">
+          <img src="./images/arend2026_7.png" alt="アレンデール城(本格的)の画像 5">
+          <img src="./images/arend2026_8.png" alt="アレンデール城(本格的)の画像 6">
+        </div>
+      </details>
 
-                            <div class="btn-toggle">
-                                <span class="btn-display">表示</span>
-                                <span class="btn-close">閉じる</span>
-                            </div>
-                        </summary>
-                        <img src="./images/arend2026_2.png">
-                        <img src="./images/arend2026_3.png">
-                        <img src="./images/arend2026_5.png">
-                        <img src="./images/arend2026_6.png">
-                        <img src="./images/arend2026_7.png">
-                        <img src="./images/arend2026_8.png">
-                        <!--
-                                    <div class="video-content">
-                                        <video src="" controls width="480">
-                                            お使いのブラウザは動画の再生に対応していません。
-                                        </video>
-                        -->
-                </div>
-                </details>
-            </div>
+      <details class="card" id="section-file5">
+        <summary>
+          <span class="card-title">ミラコスタの画像</span>
+          <span class="btn-toggle"><span class="btn-display">表示</span><span class="btn-close">閉じる</span></span>
+        </summary>
+        <div class="card-body">
+          <img src="./images/mira2026.png" alt="ミラコスタの画像">
+          <img src="./images/mira2026_2.png" alt="ミラコスタの画像 2">
+          <img src="./images/mira2026_3.png" alt="ミラコスタの画像 3">
+        </div>
+      </details>
+
+      <details class="card" id="section-file6">
+        <summary>
+          <span class="card-title">ビレッジストアの画像</span>
+          <span class="btn-toggle"><span class="btn-display">表示</span><span class="btn-close">閉じる</span></span>
+        </summary>
+        <div class="card-body">
+          <img src="./images/aunt2026.png" alt="ビレッジストアの画像">
+        </div>
+      </details>
     </section>
 
-        <section id="section-file5">
-            <div class="">
-                <div class="video-box">
-                    <details>
-                        <summary>
-                            <span class="description-text">ミラコスタの画像</span>&nbsp;
+    <!-- その他 -->
+    <section id="mokuji2" data-block>
+      <div class="section-head"><span class="bar"></span><h2>その他</h2></div>
 
-                            <div class="btn-toggle">
-                                <span class="btn-display">表示</span>
-                                <span class="btn-close">閉じる</span>
-                            </div>
-                        </summary>
-                        <img src="./images/mira2026.png">
-                        <img src="./images/mira2026_2.png">
-                        <img src="./images/mira2026_3.png">
-                        <!--
-                                    <div class="video-content">
-                                        <video src="" controls width="480">
-                                            お使いのブラウザは動画の再生に対応していません。
-                                        </video>
-                        -->
-                </div>
-                </details>
-            </div>
+      <details class="card" id="section-file7">
+        <summary>
+          <span class="card-title">ジャンカニ(自作)</span>
+          <span class="btn-toggle"><span class="btn-display">表示</span><span class="btn-close">閉じる</span></span>
+        </summary>
+        <div class="card-body">
+          <img src="./images/j2026.jpg" alt="ジャンカニ(自作)">
+        </div>
+      </details>
+
+      <details class="card" id="section-file8">
+        <summary>
+          <span class="card-title">コブラの罠(自作)</span>
+          <span class="btn-toggle"><span class="btn-display">表示</span><span class="btn-close">閉じる</span></span>
+        </summary>
+        <div class="card-body">
+          <img src="./images/c2026.jpg" alt="コブラの罠(自作)">
+        </div>
+      </details>
+
+      <details class="card" id="section-file9">
+        <summary>
+          <span class="card-title">ケープコッドの建物の一部</span>
+          <span class="btn-toggle"><span class="btn-display">表示</span><span class="btn-close">閉じる</span></span>
+        </summary>
+        <div class="card-body">
+          <img src="./images/ca2026.jpg" alt="ケープコッドの建物の一部">
+        </div>
+      </details>
     </section>
 
-        <section id="section-file6">
-            <div class="">
-                <div class="video-box">
-                    <details>
-                        <summary>
-                            <span class="description-text">ビレッジストアの画像</span>&nbsp;
+    <!-- 比較 -->
+    <section id="mokuji3" data-block>
+      <div class="section-head"><span class="bar"></span><h2>元の画像と加工した画像の比較</h2></div>
 
-                            <div class="btn-toggle">
-                                <span class="btn-display">表示</span>
-                                <span class="btn-close">閉じる</span>
-                            </div>
-                        </summary>
-                        <img src="./images/aunt2026.png">
-                        <!--
-                                    <div class="video-content">
-                                        <video src="" controls width="480">
-                                            お使いのブラウザは動画の再生に対応していません。
-                                        </video>
-                        -->
-                </div>
-                </details>
-            </div>
+      <details class="card" id="section-file10">
+        <summary>
+          <span class="card-title">【完成】アレンデール城(本格的)</span>
+          <span class="btn-toggle"><span class="btn-display">表示</span><span class="btn-close">閉じる</span></span>
+        </summary>
+        <div class="card-body">
+          <img src="./images/arend_kansei(gen).jpg" alt="アレンデール城(本格的) 元の画像">
+          <img src="./images/arend_kansei.png" alt="アレンデール城(本格的) 完成画像">
+        </div>
+      </details>
     </section>
 
-        <section id="mokuji2">
-            <h2 style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">・その他</h2>
-        </section>
+    <nav class="bottom-nav" id="back_homepage_top">
+      <a href="#page_top">このページのトップへ戻る</a>
+      <a href="./index.html">トップページへ戻る</a>
+    </nav>
 
-        <section id="section-file7">
-            <div class="">
-                <div class="video-box">
-                    <details>
-                        <summary>
-                            <span class="description-text">ジャンカニ(自作)</span>&nbsp;
+  </div>
 
-                            <div class="btn-toggle">
-                                <span class="btn-display">表示</span>
-                                <span class="btn-close">閉じる</span>
-                            </div>
-                        </summary>
-                        <img src="./images/j2026.jpg">
-                        <!--
-                                    <div class="video-content">
-                                        <video src="" controls width="480">
-                                            お使いのブラウザは動画の再生に対応していません。
-                                        </video>
-                        -->
-                </div>
-                </details>
-            </div>
-    </section>
-
-        <section id="section-file8">
-            <div class="">
-                <div class="video-box">
-                    <details>
-                        <summary>
-                            <span class="description-text">コブラの罠(自作)</span>&nbsp;
-
-                            <div class="btn-toggle">
-                                <span class="btn-display">表示</span>
-                                <span class="btn-close">閉じる</span>
-                            </div>
-                        </summary>
-                        <img src="./images/c2026.jpg">
-                        <!--
-                                    <div class="video-content">
-                                        <video src="" controls width="480">
-                                            お使いのブラウザは動画の再生に対応していません。
-                                        </video>
-                        -->
-                </div>
-                </details>
-            </div>
-    </section>
-
-        <section id="section-file9">
-            <div class="">
-                <div class="video-box">
-                    <details>
-                        <summary>
-                            <span class="description-text">ケープコッドの建物の一部</span>&nbsp;
-
-                            <div class="btn-toggle">
-                                <span class="btn-display">表示</span>
-                                <span class="btn-close">閉じる</span>
-                            </div>
-                        </summary>
-                        <img src="./images/ca2026.jpg">
-                        <!--
-                                    <div class="video-content">
-                                        <video src="" controls width="480">
-                                            お使いのブラウザは動画の再生に対応していません。
-                                        </video>
-                        -->
-                </div>
-                </details>
-            </div>
-    </section>
-
-        <section id="mokuji3">
-            <h2 style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">・元の画像と加工した画像の比較</h2>
-        </section>
-
-        <section id="section-file10">
-            <div class="">
-                <div class="video-box">
-                    <details>
-                        <summary>
-                            <span class="description-text">【完成】アレンデール城(本格的)</span>&nbsp;
-
-                            <div class="btn-toggle">
-                                <span class="btn-display">表示</span>
-                                <span class="btn-close">閉じる</span>
-                            </div>
-                        </summary>
-                        <img src="./images/arend_kansei(gen).jpg">
-                        <img src="./images/arend_kansei.png">
-                        <!--
-                                    <div class="video-content">
-                                        <video src="" controls width="480">
-                                            お使いのブラウザは動画の再生に対応していません。
-                                        </video>
-                        -->
-                </div>
-                </details>
-            </div>
-    </section>
+  <footer>
+    <div id="copyright"></div>
+  </footer>
 </div>
-    <hr>
-    <br>
-    <center>
-        <section id="back_homepage_top" class="border-box">
-            <a href="#page_top" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">このページのトップへ戻る</a><br>
-            <a href="./redirect.html?sort-index" class="" style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">トップページへ戻る</a>
-        </section>
-        <br>
-        <center>
-            <div id="copyright" style="font-family: 'HGP行書体', 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;"></div>
-        </center>
+<!--
+<a href="#page_top" id="pagetop-btn" aria-label="ページのトップへ戻る">TOP</a>
+-->
+<script>
+  // --- 公開設定 ---
+  const RELEASE_DATE = 20260705;    // 公開開始日 (YYYYMMDD)
+  const EXPIRATION_DATE = 99991231; // 公開終了日 (YYYYMMDD)
+  const PASSWORD = "admin_abuzu";
+  let isUnlocked = false;
 
-        <script>
-            // --- 公開設定 ---
-            const RELEASE_DATE = 20260705;    // 公開開始日 (YYYYMMDD)
-            const EXPIRATION_DATE = 99991231; // 公開終了日 (YYYYMMDD) ←【新しく追加】
-            const PASSWORD = "admin_abuzu";
-            let isUnlocked = false;
+  // 右クリック禁止
+  document.addEventListener('contextmenu', (e) => {
+    if (!isUnlocked) {
+      e.preventDefault();
+      alert("このページでは右クリックは禁止されています。");
+    }
+  });
 
-            // 右クリック禁止
-            document.addEventListener('contextmenu', (e) => {
-                if (!isUnlocked) {
-                    e.preventDefault();
-                    alert("このページでは右クリックは禁止されています。");
-                }
-            });
+  // キーボード制限
+  document.addEventListener('keydown', (e) => {
+    if (!isUnlocked) {
+      if (e.key === "F12" || (e.ctrlKey && ["u", "U", "s", "S"].includes(e.key))) {
+        e.preventDefault();
+      }
+    }
+  });
 
-            // キーボード制限
-            document.addEventListener('keydown', (e) => {
-                if (!isUnlocked) {
-                    if (e.key === "F12" || (e.ctrlKey && (e.key === "u" || e.key === "U" || e.key === "s" || e.key === "S"))) {
-                        e.preventDefault();
-                    }
-                }
-            });
+  function checkPassword() {
+    const userInput = window.prompt("パスワードを入力してください：");
+    if (userInput === PASSWORD) {
+      unlockPage();
+    } else if (userInput !== null) {
+      alert("パスワードが違います。");
+    }
+  }
 
-            function checkPassword() {
-                const userInput = window.prompt("パスワードを入力してください：");
-                if (userInput === PASSWORD) {
-                    unlockPage();
-                } else if (userInput !== null) {
-                    alert("パスワードが違います。");
-                }
-            }
+  function unlockPage() {
+    isUnlocked = true;
+    document.getElementById('protected-content').style.display = 'block';
+    document.getElementById('auth-gateway').style.display = 'none';
+    document.body.classList.add('unlocked');
+  }
 
-            function unlockPage() {
-                isUnlocked = true;
-                document.getElementById('protected-content').style.display = 'block';
-                document.getElementById('auth-gateway').style.display = 'none';
-                // 解除後は制限を解除
-                document.body.style.userSelect = "auto";
-                document.body.style.webkitUserSelect = "auto";
-            }
+  document.addEventListener('DOMContentLoaded', () => {
+    const now = new Date();
+    const todayNum = parseInt(
+      `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`
+    );
 
-            document.addEventListener('DOMContentLoaded', () => {
-                const now = new Date();
-                const todayNum = parseInt(`${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}`);
+    if (todayNum >= RELEASE_DATE && todayNum <= EXPIRATION_DATE) {
+      unlockPage();
+    } else if (todayNum > EXPIRATION_DATE) {
+      document.getElementById('auth-gateway').style.display = 'block';
+      document.getElementById('gateway-title').textContent = "閲覧できません。";
+      document.getElementById('gateway-period').textContent = "ページの公開を終了いたしました。";
+      document.getElementById('unlock-button').style.display = 'none';
+    } else {
+      document.getElementById('auth-gateway').style.display = 'block';
+    }
 
-                // 公開期間内かどうかの判定
-                if (todayNum >= RELEASE_DATE && todayNum <= EXPIRATION_DATE) {
-                    // 公開期間中
-                    unlockPage();
-                } else if (todayNum > EXPIRATION_DATE) {
-                    // 公開終了後
-                    document.getElementById('auth-gateway').style.display = 'block';
-                    document.getElementById('gateway-title').textContent = "閲覧できません。";
-                    document.getElementById('gateway-period').textContent = "ページの公開を終了いたしました。";
-                    document.getElementById('unlock-button').style.display = 'none'; // パスワードボタンを隠す
-                } else {
-                    // 公開前
-                    document.getElementById('auth-gateway').style.display = 'block';
-                }
+    // 個別リンクのパスワード保護
+    document.querySelectorAll('a[password]').forEach(link => {
+      link.textContent = "保護中: " + link.textContent;
+      link.addEventListener('click', (e) => {
+        const correctPass = link.getAttribute('password');
+        const userInput = window.prompt("パスワードを入力してください。");
+        if (userInput === null) {
+          e.preventDefault();
+        } else if (userInput !== correctPass) {
+          alert("パスワードが正しくありません。");
+          e.preventDefault();
+        }
+      });
+    });
+  });
 
-                // --- 個別リンクのパスワード保護機能の追加 ---
-                const protectedLinks = document.querySelectorAll('a[password]');
-                protectedLinks.forEach(link => {
-                    link.textContent = "保護中: " + link.textContent;
+  // トップへ戻るボタンの表示切り替え
+  const pagetopBtn = document.getElementById('pagetop-btn');
+  const pageTopSection = document.getElementById('page_top');
+  window.addEventListener('scroll', () => {
+    const rect = pageTopSection.getBoundingClientRect();
+    pagetopBtn.classList.toggle('show', rect.bottom < 0);
+  });
 
-                    link.addEventListener('click', (e) => {
-                        const correctPass = link.getAttribute('password');
-                        const userInput = window.prompt("パスワードを入力してください。");
-
-                        if (userInput === null) {
-                            e.preventDefault();
-                        } else if (userInput !== correctPass) {
-                            alert("パスワードが正しくありません。");
-                            e.preventDefault();
-                        }
-                    });
-                });
-            });
-        </script>
-
-        <script>
-            function updateCountdown() {
-                const now = new Date();
-                const targetDayStart = new Date('9999-12-31T00:00:00');
-                const targetDayEnd = new Date('9999-12-31T23:59:59');
-
-                const countdownElement = document.getElementById('countdown');
-
-                if (now < targetDayStart) {
-                    const diff = targetDayStart - now;
-                    const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
-                    countdownElement.textContent = `公開終了まで…あと${days}日`;
-                } else if (now >= targetDayStart && now < targetDayEnd) {
-                    countdownElement.textContent = "本日をもちまして公開を終了いたします。";
-                } else {
-                    countdownElement.textContent = "公開を終了しました。";
-                }
-            }
-
-            updateCountdown();
-            setInterval(updateCountdown, 60000);
-        </script>
-        <script>
-            const pagetopBtn = document.getElementById('pagetop-btn');
-            const pageTopSection = document.getElementById('page_top');
-
-            window.addEventListener('scroll', () => {
-                const rect = pageTopSection.getBoundingClientRect();
-                if (rect.bottom < 0) {
-                    pagetopBtn.classList.add('show');
-                } else {
-                    pagetopBtn.classList.remove('show');
-                }
-            });
-        </script>
-        <script>
-            // 全リソースの読み込みが完了したら実行
-            window.onload = function () {
-                const loader = document.getElementById('mini-loader');
-                loader.classList.add('hidden');
-            };
-        </script>
+  // 読み込み完了で右上のインジケーターを消す
+  window.addEventListener('load', () => {
+    document.getElementById('mini-loader').classList.add('hidden');
+  });
+</script>
 </body>
 </html>
