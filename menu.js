@@ -2424,7 +2424,7 @@ ellipsisItemsHTML = `
         <nav>
           <div class="common-nav-list">
             <div class="header-main-group">
-              <a href="https://abuzu-friends.github.io/top-page/">
+              <a href="https://abuzu-friends.github.io/top-page/abuzu/index.html">
                 <img src="${logoSrc}" alt="ロゴ" class="header-logo">
               </a>
 
