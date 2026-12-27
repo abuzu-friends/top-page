@@ -510,10 +510,6 @@ html.dark-mode .common-header-bar {
     text-align: center;
     white-space: nowrap;
   }
-.common-header-bar.date-in-menu .seasonal-date { display: none; }
-.common-header-bar.date-in-menu.season-in-menu #seasonal-icon { display: none !important; }
-.common-header-bar.date-in-menu .ellipsis-datebox { display: flex; }
-
   /* 目次ボタンが右寄りで、右側に余白が足りないとき：メニューの右端を目次ボタンの右端に合わせて左向きに開く */
   .toc-menu.open-left { left: auto; right: 0; }
   .ellipsis-datebox .ellipsis-season-img {
@@ -805,7 +801,7 @@ html.dark-mode .common-header-bar {
     }
     
     .back-to-top img {
-      width: 40%;
+      width: 60%;
       height: auto;
       margin-left: auto;
     }
@@ -2428,7 +2424,7 @@ ellipsisItemsHTML = `
         <nav>
           <div class="common-nav-list">
             <div class="header-main-group">
-              <a href="https://abuzu-friends.github.io/top-page/abuzu/index.html">
+              <a href="https://abuzu-friends.github.io/top-page/">
                 <img src="${logoSrc}" alt="ロゴ" class="header-logo">
               </a>
 
@@ -4143,9 +4139,9 @@ try {
     const logoImg = header.querySelector('.header-logo');
     const tocDropdown = header.querySelector('.toc-dropdown');
     const linksBar = header.querySelector('#linksBar');
-    const FIT_MIN = 10.0;   // ロゴ・目次・日付などの縮小の下限（これ以上は小さくしない）
+    const FIT_MIN = 0.65;   // ロゴ・目次・日付などの縮小の下限（これ以上は小さくしない）
     const LINK_MIN = 0.8;  // ページリンクの縮小の下限（これより小さくなるなら折りたたむ）
-    const DATE_MIN = 1.5;      // 日付・季節画像をヘッダーに残したまま許容する縮小の下限（これ以下なら日付を三点リーダー内へ移す。季節画像はヘッダーに残す）
+    const DATE_MIN = 0.8;      // 日付・季節画像をヘッダーに残したまま許容する縮小の下限（これ以下なら日付を三点リーダー内へ移す。季節画像はヘッダーに残す）
     const GREETING_MIN = 0.9;  // 挨拶をヘッダーに出したまま許容する縮小の下限（これ以下なら三点リーダー内へ移す）
     const greetingGroup = header.querySelector('.header-greeting-group');
 
@@ -4202,7 +4198,7 @@ try {
       }
     };
 
-const fitHeader = () => {
+    const fitHeader = () => {
       if (!navList || !linksBar) return;
       if (header.classList.contains('links-menu-open')) return; // 展開中は再計算しない
       updateTocRoom();
@@ -4215,39 +4211,50 @@ const fitHeader = () => {
       header.classList.remove('logo-left');
       header.style.setProperty('--fit-links', '1');
 
-      // 1. 挨拶が邪魔なら先に三点リーダーへ逃がす
-      if (greetingGroup) {
-        header.style.setProperty('--fit', String(GREETING_MIN));
-        if (rowOverflows()) header.classList.add('greeting-in-menu');
-      }
-
-      // 2. 1行目（ロゴ・目次・日付・画像・三点リーダー）を縮小して収める
-      searchScale('--fit', rowOverflows, DATE_MIN);
-      if (rowOverflows()) {
-        // 日付を三点リーダーへ逃がして再計算
-        header.classList.add('date-in-menu');
-        searchScale('--fit', rowOverflows, FIT_MIN);
+      if (window.getComputedStyle(navList).display === 'grid') {
+        // 縮小表示（2行）：1行目とページリンク（2行目）を別々に調整
+        // まず文字を少し縮小して日付・季節画像を同じ行に収める。DATE_MINまで縮めても収まらない（重なる）幅では、
+        // 日付だけをヘッダーから外して三点リーダー内（日付＋季節画像）へ格納し、季節画像はヘッダーに残す。
+        // ロゴ・目次は中央揃えにする（縮小率は元に戻して再調整）
+        searchScale('--fit', rowOverflows, DATE_MIN);
         if (rowOverflows()) {
-          header.classList.add('logo-left');
+          header.classList.add('date-in-menu');
           searchScale('--fit', rowOverflows, FIT_MIN);
           if (rowOverflows()) {
-            header.classList.add('season-in-menu');
+            // 下限まで縮めても、中央揃えでは季節画像・三点リーダーと重なる極端な幅：左寄せに戻す
+            header.classList.add('logo-left');
             searchScale('--fit', rowOverflows, FIT_MIN);
             if (rowOverflows()) {
-              header.classList.add('header-compact');
+              // それでも収まらない：季節画像もヘッダーから外し、三点リーダー内だけに表示する
+              header.classList.add('season-in-menu');
               searchScale('--fit', rowOverflows, FIT_MIN);
             }
           }
         }
+        searchScale('--fit-links', () => overflowsX(linksContainer), LINK_MIN);
+        if (overflowsX(linksContainer)) {
+          // リンクを下限まで縮小しても枠に収まらない：現在のページ＋「開く」ボタンに折りたたむ
+          header.classList.add('links-collapsed');
+          searchScale('--fit-links', barOverflows, FIT_MIN);
+        }
+      } else {
+        // 通常表示（1行）：挨拶は、ほとんど縮小しなくても収まる場合だけヘッダーに表示し、
+        // 収まらなければ三点リーダー内に移す（ページリンクの折りたたみより優先して退避）
+        if (greetingGroup) {
+          header.style.setProperty('--fit', String(GREETING_MIN));
+          if (rowOverflows()) header.classList.add('greeting-in-menu');
+        }
+        // まず全体を縮小。ページリンクが下限でも入らなければ折りたたむ
+        searchScale('--fit', rowOverflows, LINK_MIN);
+        if (rowOverflows()) {
+          header.classList.add('links-collapsed');
+          searchScale('--fit', rowOverflows, FIT_MIN);
+          if (rowOverflows()) {
+            header.classList.add('header-compact');
+            searchScale('--fit', rowOverflows, FIT_MIN);
+          }
+        }
       }
-
-      // 3. ページリンク群も画面幅の条件なしで縮小 → 収まらなければ折りたたむ
-      searchScale('--fit-links', () => overflowsX(linksContainer), LINK_MIN);
-      if (overflowsX(linksContainer) || barOverflows()) {
-        header.classList.add('links-collapsed');
-        searchScale('--fit-links', barOverflows, FIT_MIN);
-      }
-
       // レイアウト（ロゴ・目次の位置）が変わった可能性があるので、目次メニューの最大幅を再計算
       updateTocRoom();
     };
