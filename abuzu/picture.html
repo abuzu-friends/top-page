@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-    <title>アブーズフレンズ - 掲載ページ</title>
+    <title>掲載ページ - アブーズフレンズ</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
+    <script src="../menu.js"></script>
+    <style>a
         @font-face {
             font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO';
             src: url('https://abuzu-friends.github.io/top-page/fonts/HGRSKP.TTF') format('truetype');
             font-weight: bold;
-        }
+        a}
 
         @font-face {
             font-family: 'HGSeikaishotaiPRO';
@@ -351,8 +352,10 @@
 </head>
 <body id="top">
 
-    <a href="#page_top" id="pagetop-btn">TOP</a>
+  <div id="picture"></div>
 
+  <!-- メニュー表示エリア -->
+  <div id="common-menu-area"></div>
     <!-- ロード中インジケーター -->
     <div id="mini-loader">
         <div class="dot-spin"></div>
@@ -384,7 +387,7 @@
             </div>
         </div>
         -->
-        <small><p style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">公開期間: 2026年7月5日～2026年12月31日</small>
+        <small><p style="font-family: 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">公開期間: 2026年7月5日～</small>
         <hr>
         <h1 style="font-family: 'HGP行書体', 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">アブーズフレンズ</h1>
 
@@ -658,13 +661,13 @@
         </section>
         <br>
         <center>
-            <p style="font-family: 'HGP行書体', 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;">Copyright &#169; 2026 アブーズフレンズ All Rights Reserved.</p>
+            <div id="copyright" style="font-family: 'HGP行書体', 'HG正楷書体PRO', 'HGSeikaishotaiPRO', 'MS PMincho', 'MS P明朝', 'Hiragino Mincho ProN', serif;"></div>
         </center>
 
         <script>
             // --- 公開設定 ---
             const RELEASE_DATE = 20260705;    // 公開開始日 (YYYYMMDD)
-            const EXPIRATION_DATE = 20261231; // 公開終了日 (YYYYMMDD) ←【新しく追加】
+            const EXPIRATION_DATE = 99991231; // 公開終了日 (YYYYMMDD) ←【新しく追加】
             const PASSWORD = "admin_abuzu";
             let isUnlocked = false;
 
@@ -745,8 +748,8 @@
         <script>
             function updateCountdown() {
                 const now = new Date();
-                const targetDayStart = new Date('2026-12-31T00:00:00');
-                const targetDayEnd = new Date('2026-12-31T23:59:59');
+                const targetDayStart = new Date('9999-12-31T00:00:00');
+                const targetDayEnd = new Date('9999-12-31T23:59:59');
 
                 const countdownElement = document.getElementById('countdown');
 

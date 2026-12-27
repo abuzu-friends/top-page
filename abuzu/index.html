@@ -2,71 +2,504 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>アブーズフレンズ - トップ</title>
-<style>
-  body { font-family: sans-serif; background: #f0f2f5; padding: 20px; display: flex; flex-direction: column; align-items: center; }
-  .container { width: 100%; max-width: 400px; display: none; } /* 初期は非表示 */
-  h1 { text-align: center; color: #333; margin-bottom: 30px; }
-  .menu-item { background: white; padding: 20px; border-radius: 12px; text-decoration: none; color: #333; display: flex; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 15px; transition: 0.2s; }
-  .menu-item:active { transform: scale(0.98); background: #fafafa; }
-  .icon { font-size: 1.8rem; margin-right: 15px; width: 40px; text-align: center; }
-  .title { font-weight: bold; display: block; font-size: 1.05rem; }
-  .desc { font-size: 0.8rem; color: #999; }
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="アブーズフレンズの公式トップページです。">
+<title>アブーズフレンズ - トップページ</title>
 
-  /* メンテナンス画面 */
-  #maintenanceView {
-    text-align: center; background: white; padding: 40px 20px;
-    border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-top: 50px;
-    border-top: 6px solid #f39c12;
+  <!-- 共通メニューファイルを読み込み -->
+  <script src="../menu.js"></script>
+
+<style>
+  :root {
+    --washi: #fbf8f1;
+    --washi-deep: #f3eee2;
+    --paper: #fffdf8;
+    --sumi: #2b2a28;
+    --sumi-soft: #5c5850;
+    --sumi-muted: #8e887c;
+    --ai: #2f4a6d;          /* 藍 */
+    --ai-soft: #e6ecf4;
+    --shu: #c4452d;         /* 朱 */
+    --shu-soft: #f8e6e1;
+    --kin: #b8913a;         /* 金茶 */
+    --line: #e3dccd;
+    --radius: 6px;
   }
-  .m-icon { font-size: 4rem; margin-bottom: 20px; }
-  .m-period { background: #fff9eb; color: #d35400; padding: 10px; border-radius: 8px; font-size: 0.9rem; margin-top: 15px; border: 1px solid #ffeaa7; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { color-scheme: light; }
+
+  body {
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", "游明朝", "Noto Serif JP", serif;
+    color: var(--sumi);
+    background-color: var(--washi);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(43, 42, 40, 0.035) 1px, transparent 0);
+    background-size: 18px 18px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    line-height: 1.9;
+    padding: env(safe-area-inset-top, 0px) 16px env(safe-area-inset-bottom, 0px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+
+  .page {
+    width: 100%;
+    max-width: 640px;
+    flex: 1;
+    padding: clamp(28px, 7vw, 56px) 0 16px;
+  }
+
+  /* 共通：和風の縁取りカード */
+  .frame {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.02), 0 10px 24px -18px rgba(43, 42, 40, 0.35);
+    position: relative;
+  }
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(184, 145, 58, 0.35);
+    border-radius: 3px;
+    pointer-events: none;
+  }
+
+  /* ヘッダー */
+  header {
+    text-align: center;
+    margin-bottom: clamp(20px, 5vw, 32px);
+    animation: fadeDown 0.9s ease both;
+  }
+  .seal {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 14px;
+    border: 2px solid var(--shu);
+    color: var(--shu);
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 4px;
+    transform: rotate(-4deg);
+  }
+  h1 {
+    font-size: clamp(1.6rem, 5vw, 2.1rem);
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--sumi);
+  }
+  .tagline {
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--sumi-muted);
+    letter-spacing: 0.3em;
+  }
+  .rule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 16px auto 0;
+    color: var(--kin);
+    font-size: 0.8rem;
+  }
+  .rule::before, .rule::after {
+    content: "";
+    width: 56px;
+    height: 1px;
+    background: var(--kin);
+    opacity: 0.6;
+  }
+
+  /* 目次 */
+  .toc {
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    animation: fadeUp 0.9s ease 0.1s both;
+  }
+  .toc-title {
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    color: var(--ai);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+    display: grid;
+    gap: 2px;
+  }
+  .toc li { counter-increment: toc; }
+  .toc a {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 6px;
+    color: var(--sumi);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--line);
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .toc a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: "Hiragino Sans", "Yu Gothic UI", sans-serif;
+    font-size: 0.75rem;
+    color: var(--shu);
+    letter-spacing: 0.05em;
+  }
+  .toc a:hover {
+    color: var(--ai);
+    background: var(--ai-soft);
+  }
+
+  /* セクション */
+  section[data-toc] {
+    margin-bottom: 24px;
+    scroll-margin-top: 16px;
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .section-head .bar {
+    width: 4px;
+    height: 20px;
+    background: var(--shu);
+    border-radius: 2px;
+  }
+  .section-head h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  #overview .frame,
+  #info .frame,
+  #maintenance .frame {
+    padding: 22px 22px;
+  }
+
+  #overview p {
+    color: var(--sumi-soft);
+    font-size: 0.92rem;
+    text-align: center;
+  }
+
+  /* お知らせ（情報） */
+  #info[hidden], #maintenance[hidden] { display: none; }
+
+  .info-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    text-decoration: none;
+    color: var(--sumi);
+    background: var(--washi);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+  .menu-item:hover {
+    background: var(--shu-soft);
+    border-color: rgba(196, 69, 45, 0.35);
+  }
+  .menu-item:active { transform: scale(0.99); }
+  .menu-item .icon {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    font-size: 1.3rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+  }
+  .menu-item .content { display: flex; flex-direction: column; min-width: 0; }
+  .menu-item .title { font-weight: 700; font-size: 0.98rem; }
+  .menu-item .desc { font-size: 0.78rem; color: var(--sumi-muted); }
+  .menu-item .arrow { margin-left: auto; color: var(--shu); font-size: 1.2rem; }
+
+  .empty {
+    padding: 28px 16px;
+    text-align: center;
+    color: var(--sumi-soft);
+    border: 1px dashed var(--line);
+    border-radius: var(--radius);
+    background: var(--washi);
+  }
+
+  /* メンテナンス */
+  #maintenance .frame {
+    text-align: center;
+    border-top: 3px solid var(--shu);
+  }
+  .m-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 12px;
+    font-size: 1.6rem;
+    background: var(--shu-soft);
+    border-radius: 50%;
+  }
+  #maintenance h2 {
+    font-size: 1.15rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 8px;
+  }
+  #mMessage { color: var(--sumi-soft); font-size: 0.92rem; }
+  .m-period {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 6px 16px;
+    font-size: 0.84rem;
+    color: var(--shu);
+    background: var(--shu-soft);
+    border-radius: 999px;
+  }
+  .m-note {
+    margin-top: 16px;
+    font-size: 0.78rem;
+    color: var(--sumi-muted);
+  }
+
+  /* 読み込み中 */
+  .loader {
+    text-align: center;
+    padding: 28px 0;
+    color: var(--sumi-muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+  }
+  .loader span {
+    display: inline-block;
+    animation: blink 1.4s ease-in-out infinite;
+  }
+  .loader span:nth-child(2) { animation-delay: 0.2s; }
+  .loader span:nth-child(3) { animation-delay: 0.4s; }
+
+  footer {
+    text-align: center;
+    font-size: 0.74rem;
+    color: var(--sumi-muted);
+    padding: 24px 0 12px;
+    letter-spacing: 0.06em;
+    border-top: 1px solid var(--line);
+    margin-top: 12px;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 0.25; }
+    50%      { opacity: 1; }
+  }
+
+  /* レスポンシブ */
+  @media (min-width: 768px) {
+    body { padding: 0 32px; }
+    .menu-item { padding: 16px 20px; }
+  }
+  @media (max-width: 380px) {
+    .toc { padding: 16px 14px; }
+    .menu-item { gap: 10px; padding: 12px 12px; }
+    .menu-item .icon { width: 38px; height: 38px; font-size: 1.1rem; }
+    #overview .frame, #info .frame, #maintenance .frame { padding: 18px 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
-  
-<div class="container" id="mainView">
-  <h1>アブーズフレンズ</h1>
-  <p>情報はありません。</p>
-  <!--
-  <a href="./redirect.html?sort-abuzu" class="menu-item">
-    <div class="icon">📷</div>
-    <div class="content"><span class="title">写真掲載ページ</span><span class="desc">紙工作の写真(加工済)を掲載しています</span></div>
-  </a>
--->
+
+  <div id="top-page"></div>
+
+  <!-- メニュー表示エリア -->
+  <div id="common-menu-area"></div>
+
+<div class="page">
+
+  <nav class="toc frame" id="toc" aria-label="目次" hidden>
+    <p class="toc-title">目 次</p>
+    <ol id="tocList"></ol>
+  </nav>
+
+  <header>
+    <div class="seal" aria-hidden="true">公式</div>
+    <h1>アブーズフレンズ</h1>
+    <p class="tagline">ABUZU FRIENDS</p>
+    <div class="rule" aria-hidden="true">✦</div>
+  </header>
+
+  <div id="loader" class="loader" aria-label="読み込み中">
+    <span>・</span><span>・</span><span>・</span>
+  </div>
+
+  <main>
+    <section id="overview" data-toc="トップ" hidden>
+      <div class="section-head"><span class="bar"></span><h2>ごあいさつ</h2></div>
+      <div class="frame">
+        <p>ようこそ、アブーズフレンズ公式サイトへ。</p>
+      </div>
+    </section>
+
+    <section id="info" data-toc="コンテンツ" hidden>
+      <div class="section-head"><span class="bar"></span><h2>コンテンツ</h2></div>
+      <div class="frame">
+        <ul class="info-list" id="infoList"></ul>
+      </div>
+
+    <section id="maintenance" role="alert" hidden>
+      <div class="section-head"><span class="bar"></span><h2></h2></div>
+      <div class="frame">
+        <div class="m-icon" aria-hidden="true">🛠️</div>
+        <h2>サイト休止中</h2>
+        <p id="mMessage"></p>
+        <div class="m-period" id="mPeriod"></div>
+        <p class="m-note">只今休止中です。</p>
+      </div>
+    </section>
+  </main>
 </div>
 
-<div class="container" id="maintenanceView">
-  <div class="m-icon">❗</div>
-  <h2 style="margin:0;">サイト休止中</h2>
-  <p id="mMessage" style="color:#666; line-height:1.6; margin-top:15px;"></p>
-  <div class="m-period" id="mPeriod"></div>
-  <p style="font-size: 0.8rem; color: #bbb; margin-top: 25px;">只今休止中です。</p>
-</div>
-<p>Copyright © 2026 アブーズフレンズ All Rights Reserved.</p>
+<footer>
+  <div id="copyright"></div>
+</footer>
+
 <script>
 const WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyKQ6G9CANpdXI6jK0W2_XQ-9EkofOhSE6tOJaak4_xjwBFH7ACKoq3N6wX05ryFs_R/exec";
 
-async function init() {
-  try {
-    const res = await fetch(`${WEBAPP_URL}?mode=checkMaintenance`);
-    const data = await res.json();
-    
-    if (data.isMaintenance) {
-      document.getElementById("mMessage").textContent = data.message;
-      document.getElementById("mPeriod").textContent = "予定期間： " + data.period;
-      document.getElementById("maintenanceView").style.display = "block";
-    } else {
-      document.getElementById("mainView").style.display = "block";
-    }
-  } catch (e) {
-    // 通信エラー時はメインを表示
-    document.getElementById("mainView").style.display = "block";
+// 表示する情報メニュー。空の配列にすると「情報はありません」が表示されます。
+const INFO_ITEMS = [
+  {
+    icon: "📷",
+    title: "写真掲載ページ",
+    desc: "紙工作の写真(加工済)を掲載しています",
+    href: "./picture.html"
+  }
+];
+
+function renderInfo() {
+  const list = document.getElementById("infoList");
+  list.replaceChildren();
+
+  if (INFO_ITEMS.length === 0) {
+    const li = document.createElement("li");
+    li.className = "empty";
+    li.textContent = "情報はありません。";
+    list.appendChild(li);
+    return;
+  }
+
+  for (const item of INFO_ITEMS) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.className = "menu-item";
+    a.href = item.href;
+
+    const icon = document.createElement("div");
+    icon.className = "icon";
+    icon.textContent = item.icon;
+
+    const content = document.createElement("div");
+    content.className = "content";
+    const title = document.createElement("span");
+    title.className = "title";
+    title.textContent = item.title;
+    const desc = document.createElement("span");
+    desc.className = "desc";
+    desc.textContent = item.desc;
+    content.append(title, desc);
+
+    const arrow = document.createElement("span");
+    arrow.className = "arrow";
+    arrow.textContent = "›";
+
+    a.append(icon, content, arrow);
+    li.appendChild(a);
+    list.appendChild(li);
   }
 }
 
-window.onload = init;
+// 表示中の data-toc セクションから目次を生成
+function buildToc() {
+  const tocList = document.getElementById("tocList");
+  tocList.replaceChildren();
+
+  const sections = document.querySelectorAll("section[data-toc]:not([hidden])");
+  for (const sec of sections) {
+    const li = document.createElement("li");
+    const a = document.createElement("a");
+    a.href = "#" + sec.id;
+    a.textContent = sec.dataset.toc;
+    li.appendChild(a);
+    tocList.appendChild(li);
+  }
+
+  document.getElementById("toc").hidden = sections.length === 0;
+}
+
+function show(id) {
+  document.getElementById(id).hidden = false;
+}
+
+async function init() {
+  const loader = document.getElementById("loader");
+
+  try {
+    const res = await fetch(`${WEBAPP_URL}?mode=checkMaintenance`);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+
+    loader.hidden = true;
+
+    if (data.isMaintenance) {
+      document.getElementById("mMessage").textContent = data.message ?? "";
+      document.getElementById("mPeriod").textContent = "予定期間： " + (data.period ?? "");
+      show("maintenance");
+    } else {
+      renderInfo();
+      show("overview");
+      show("info");
+    }
+  } catch (e) {
+    // 通信エラー時は通常表示
+    loader.hidden = true;
+    renderInfo();
+    show("overview");
+    show("info");
+  }
+
+  buildToc();
+}
+
+window.addEventListener("DOMContentLoaded", init);
 </script>
 </body>
 </html>
