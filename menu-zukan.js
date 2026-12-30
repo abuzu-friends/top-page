@@ -1,4 +1,4 @@
-// menu-zukan.js v1.0b02 MU-SOFTカスタマイズ版
+// menu-zukan.js v1.0c アブーズフレンズカスタマイズ版
 // 図鑑関連の機能のみを抜き出したコード
 
 // ▼ 図鑑ボタン・モーダルのCSSスタイルを適用 ▼
@@ -371,7 +371,10 @@ const saveZukanRecords = (rec) => {
 let zukanRecords = loadZukanRecords();
 
 const recordZukanByFile = (fileName) => {
-  const item = ZUKAN_RARE_ITEMS.find((it) => it.file === fileName);
+  const targetFile = String(fileName || '').startsWith('../')
+    ? String(fileName)
+    : `../${String(fileName || '').replace(/^(\.\.\/)+/, '')}`;
+  const item = ZUKAN_RARE_ITEMS.find((it) => it.file === targetFile);
   if (!item) return;
   const prev = zukanRecords[item.id];
   zukanRecords[item.id] = {
@@ -392,15 +395,15 @@ const getHiddenSeasonFile = (date) => {
   const y = date.getFullYear();
   const m = date.getMonth() + 1;
   const d = date.getDate();
-  if (m === 12 && d === 25) return 'winter05.png';
-  if (m === 12 && d === 31) return 'winter02.png';
-  if (m === 1 && d === 1) return 'winter04.png';
-  if (m === 5 && d === 5) return 'summer02.png';
-  if (m === 9 && d === 25) return 'tsukimi.png';
+  if (m === 12 && d === 25) return '../winter05.png';
+  if (m === 12 && d === 31) return '../winter02.png';
+  if (m === 1 && d === 1) return '../winter04.png';
+  if (m === 5 && d === 5) return '../summer02.png';
+  if (m === 9 && d === 25) return '../tsukimi.png';
   if (m === 3) {
     const lastDay = new Date(y, 2, 31);
     const lastSaturday = 31 - ((lastDay.getDay() + 1) % 7);
-    if (d === lastSaturday) return 'winter03.png';
+    if (d === lastSaturday) return '../winter03.png';
   }
   return null;
 };
@@ -418,7 +421,6 @@ const setZukanModalOpen = (open) => {
 const renderZukanModal = (isTopPage) => {
   const backdrop = document.getElementById('seasonZukanBackdrop');
   if (!backdrop) return;
-  const base = isTopPage ? '' : '../';
   const rareGrid = backdrop.querySelector('#szRareGrid');
   const normalGrid = backdrop.querySelector('#szNormalGrid');
   const countEl = backdrop.querySelector('#szFoundCount');
@@ -447,7 +449,7 @@ const renderZukanModal = (isTopPage) => {
       return `
         <div class="sz-card ${found ? 'is-found' : ''}">
           ${found
-            ? `<img class="sz-thumb" src="${base}${item.file}" alt="${item.title}">`
+            ? `<img class="sz-thumb" src="${item.file}" alt="${item.title}">`
             : `<div class="sz-mystery" aria-label="未発見">?</div>`}
           <div class="sz-name">No.${no} ${found ? item.title : '?????'}</div>
           <div class="sz-meta">
@@ -465,7 +467,7 @@ const renderZukanModal = (isTopPage) => {
       const no = String(idx + 1).padStart(2, '0');
       return `
         <div class="sz-card is-normal">
-          <img class="sz-thumb" src="${base}${item.file}" alt="${item.title}">
+          <img class="sz-thumb" src="${item.file}" alt="${item.title}">
           <div class="sz-name">通常${no} ${item.title}</div>
           <div class="sz-meta">${item.message}<br>${item.hint}</div>
         </div>
@@ -533,7 +535,7 @@ window.openSeasonZukan = () => {
 };
 
 // ▼ 初期化：モーダル作成・記録処理・図鑑ボタンの配置 ▼
-window.addEventListener('DOMContentLoaded', () => {
+const initSeasonZukan = () => {
   const isTopPage = isSeasonZukanTopPage();
 
   // 当日がレア季節画像の日なら発見記録を保存
@@ -551,4 +553,10 @@ window.addEventListener('DOMContentLoaded', () => {
       window.openSeasonZukan();
     });
   }
-});
+};
+
+if (document.readyState === 'loading') {
+  window.addEventListener('DOMContentLoaded', initSeasonZukan, { once: true });
+} else {
+  initSeasonZukan();
+}
