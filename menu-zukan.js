@@ -486,7 +486,7 @@ const ensureZukanModal = (isTopPage) => {
       <div class="sz-head">
         <div class="sz-title-wrap">
           <h2 class="sz-title" id="szModalTitle">季節画像 図鑑</h2>
-          <p>v1.0b</p>
+          <p>v1.0c</p>
           <span class="sz-badge" id="szFoundCount">発見 0 / 6</span>
         </div>
         <div class="sz-actions">
