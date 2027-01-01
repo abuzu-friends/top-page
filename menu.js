@@ -1,4 +1,4 @@
-// menu.js バージョン261227-releasePM7 アブーズフレンズ用カスタマイズ版
+// menu.js バージョン270101-releasePM5 アブーズフレンズ用カスタマイズ版
 // 共通メニューのCSSスタイルを適用
 const menuStyle = document.createElement('style');
 menuStyle.textContent = `
@@ -2612,30 +2612,30 @@ ellipsisItemsHTML = `
       const m = date.getMonth() + 1;
       const d = date.getDate();
       if (m === 12 && d === 25) {
-        return { key: 'winter02', file: 'winter05.png', fx: ['snow', 'star'],
+        return { key: 'winter02', file: '../winter05.png', fx: ['snow', 'star'],
                  message: 'メリークリスマス！特別なひとときを。' };
       }
       if (m === 12 && d === 31) {
-        return { key: 'winter02', file: 'winter02.png', fx: ['snow', 'star'],
+        return { key: 'winter02', file: '../winter02.png', fx: ['snow', 'star'],
                  message: '大晦日に現れる、特別な冬の画像です。' };
       }
       if (m === 1 && d === 1) {
-        return { key: 'winter02', file: 'winter04.png', fx: ['snow', 'star'],
+        return { key: 'winter02', file: '../winter04.png', fx: ['snow', 'star'],
                  message: 'おせちです。お正月にぴったりですね。' };
       }
       if (m === 5 && d === 5) {
-        return { key: 'winter02', file: 'summer02.png', fx: ['snow', 'star'],
+        return { key: 'winter02', file: '../summer02.png', fx: ['snow', 'star'],
                  message: '端午の節句ということで、柏餅です。' };
       }
       if (m === 9 && d === 25) {
-        return { key: 'winter02', file: 'tsukimi.png', fx: ['snow', 'star'],
+        return { key: 'winter02', file: '../tsukimi.png', fx: ['snow', 'star'],
                  message: 'お月見の季節ですね。' };
       }
       if (m === 3) {
         const lastDay = new Date(y, 2, 31);                    // 3月31日の曜日から、最終土曜日の日付を求める
         const lastSaturday = 31 - ((lastDay.getDay() + 1) % 7);
         if (d === lastSaturday) {
-          return { key: 'winter03', file: 'winter03.png', fx: ['petal'],
+          return { key: '../winter03', file: 'winter03.png', fx: ['petal'],
                    message: '3月の最終土曜日だけに現れる、特別な画像です。' };
         }
       }
